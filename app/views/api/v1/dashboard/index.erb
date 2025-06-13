@@ -1,0 +1,67 @@
+<div class="container">
+  <h1>Mood & Stress Dashboard</h1>
+  
+  <div class="section">
+    <h2>Users with 2+ Bad Days (Week of <%= @week_start.strftime('%B %d, %Y') %>)</h2>
+    
+    <% if @bad_days_users.any? %>
+      <table>
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Full Name</th>
+            <th>Bad Days Count</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @bad_days_users.each do |item| %>
+            <tr>
+              <td><%= item[:user].user_name %></td>
+              <td><%= item[:user].full_name %></td>
+              <td>
+                <span class="badge"><%= item[:bad_days_count] %></span>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="no-data">
+        No users had 2 or more bad days during this week.
+      </div>
+    <% end %>
+  </div>
+  
+  <div class="section">
+    <h2>Top 5 Longest Consecutive Bad Day Streaks</h2>
+    
+    <% if @longest_streaks.any? %>
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Username</th>
+            <th>Full Name</th>
+            <th>Consecutive Bad Days</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @longest_streaks.each_with_index do |item, index| %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td><%= item[:user].user_name %></td>
+              <td><%= item[:user].full_name %></td>
+              <td>
+                <span class="badge streak-badge"><%= item[:streak_length] %> days</span>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <div class="no-data">
+        No consecutive bad day streaks found in the dataset.
+      </div>
+    <% end %>
+  </div>
+</div>
